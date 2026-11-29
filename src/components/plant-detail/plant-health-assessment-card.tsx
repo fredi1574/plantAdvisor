@@ -21,6 +21,7 @@ import {
 import { SurfaceCard } from '@/components/ui/surface-card';
 import { BorderWidth, Radius, Spacing, Typography } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeSeedText } from '@/i18n/plantDisplay';
 import {
   AiQuotaExceededError,
   diagnosePlantHealth,
@@ -119,7 +120,7 @@ export function PlantHealthAssessmentCard({
   plantAssessments,
   onShowToast,
 }: PlantHealthAssessmentCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
   const reducedMotion = useReducedMotion();
   const toggleRecommendedAction = usePlantStore(
@@ -246,11 +247,13 @@ export function PlantHealthAssessmentCard({
           )}
 
           {guardrailNote ? (
-            <SucculentGuardrailBanner message={guardrailNote} />
+            <SucculentGuardrailBanner
+              message={localizeSeedText(guardrailNote, i18n.language)}
+            />
           ) : null}
 
           <Text style={[styles.diagnosisBody, { color: palette.textPrimary }]}>
-            {assessment.diagnosisSummary}
+            {localizeSeedText(assessment.diagnosisSummary, i18n.language)}
           </Text>
 
           {assessment.detectedSymptoms.length > 0 && (
@@ -262,7 +265,7 @@ export function PlantHealthAssessmentCard({
                 <Text
                   key={idx}
                   style={[styles.symptomBullet, { color: palette.textPrimary }]}>
-                  • {sym}
+                  • {localizeSeedText(sym, i18n.language)}
                 </Text>
               ))}
             </SurfaceCard>
@@ -331,20 +334,23 @@ export function PlantHealthAssessmentCard({
                         },
                         action.completed && styles.actionInstructionDone,
                       ]}>
-                      {action.instruction}
+                      {localizeSeedText(action.instruction, i18n.language)}
                     </Text>
 
-                    {Boolean(action.rationale) && (
+                    {action.rationale ? (
                       <Text
                         style={[
                           styles.actionRationale,
                           { color: palette.textSecondary },
                         ]}>
                         {t('plantDetail.healthCard.whyPrefix', {
-                          rationale: action.rationale,
+                          rationale: localizeSeedText(
+                            action.rationale,
+                            i18n.language
+                          ),
                         })}
                       </Text>
-                    )}
+                    ) : null}
                   </View>
                 </SpringPressable>
               </Animated.View>
@@ -352,7 +358,9 @@ export function PlantHealthAssessmentCard({
           </View>
 
           <DiagnosisFollowUpBox
-            questions={assessment.followUpQuestions}
+            questions={assessment.followUpQuestions.map((q) =>
+              localizeSeedText(q, i18n.language)
+            )}
             answers={state.followUpAnswers}
             isRefining={isRefiningDiagnosis}
             onChangeAnswer={(index, value) =>

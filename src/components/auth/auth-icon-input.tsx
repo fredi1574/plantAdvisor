@@ -1,5 +1,6 @@
 import { Eye, EyeOff } from 'lucide-react-native';
 import React, { type ReactNode, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Platform,
   Pressable,
@@ -26,6 +27,7 @@ export function AuthIconInput({
   onBlur,
   ...rest
 }: AuthIconInputProps) {
+  const { t } = useTranslation();
   const palette = usePalette();
   const [focused, setFocused] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -70,7 +72,11 @@ export function AuthIconInput({
           hitSlop={10}
           style={styles.eyeBtn}
           accessibilityRole="button"
-          accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}>
+          accessibilityLabel={
+            showPassword
+              ? t('authA11y.hidePassword')
+              : t('authA11y.showPassword')
+          }>
           {showPassword ? (
             <EyeOff size={16} color={palette.textMuted} />
           ) : (

@@ -11,6 +11,7 @@ import {
   Typography,
 } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeSeedText } from '@/i18n/plantDisplay';
 import { triggerLightHaptic } from '@/services/haptics';
 import type { HealthAssessment } from '@/types/plant';
 
@@ -82,7 +83,7 @@ export function ScanHistoryDrawer({
               </View>
               <Text
                 style={[styles.cardSummary, { color: palette.textSecondary }]}>
-                {hist.diagnosisSummary}
+                {localizeSeedText(hist.diagnosisSummary, i18n.language)}
               </Text>
             </SurfaceCard>
           );

@@ -28,7 +28,11 @@ import {
   Typography,
 } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
-import { localizeCommonName, localizeLocation } from '@/i18n/plantDisplay';
+import {
+  localizeCommonName,
+  localizeLocation,
+  localizeSeedText,
+} from '@/i18n/plantDisplay';
 import { triggerLightHaptic } from '@/services/haptics';
 import type { NotebookEntry, UserPlant } from '@/types/plant';
 import { DAY_MS } from '@/utils/watering';
@@ -310,7 +314,7 @@ export function PlantHeroCard({
  * for the Overview tab (replaces boxed spec cards).
  */
 export function PlantOverviewSpecs({ plant }: { plant: UserPlant }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
   const showDrainageWarning =
     !plant.hasDrainageHole && plant.species.plantType === 'succulent';
@@ -344,13 +348,19 @@ export function PlantOverviewSpecs({ plant }: { plant: UserPlant }) {
     {
       icon: <Sun size={15} color={palette.primary} />,
       label: t('plantDetail.specs.idealLight'),
-      value: plant.species.baselineCare.idealLight,
+      value: localizeSeedText(
+        plant.species.baselineCare.idealLight,
+        i18n.language
+      ),
       warning: false,
     },
     {
       icon: <Layers size={15} color={palette.primary} />,
       label: t('plantDetail.specs.recommendedSoil'),
-      value: plant.species.baselineCare.soilRecommendation,
+      value: localizeSeedText(
+        plant.species.baselineCare.soilRecommendation,
+        i18n.language
+      ),
       warning: false,
     },
   ];

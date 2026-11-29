@@ -13,6 +13,7 @@ import {
 import { SurfaceCard } from '@/components/ui/surface-card';
 import { BorderWidth, Radius, Spacing, Typography } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeSeedText } from '@/i18n/plantDisplay';
 import { triggerLightHaptic } from '@/services/haptics';
 import type { PlantDiagnosisResult, UserPlant } from '@/types/plant';
 
@@ -29,7 +30,7 @@ export function DiagnosisResultPanel({
   diagnosis,
   plant,
 }: DiagnosisResultPanelProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
 
   return (
@@ -42,12 +43,15 @@ export function DiagnosisResultPanel({
       </View>
 
       <Text style={[styles.summary, { color: palette.textSecondary }]}>
-        {diagnosis.diagnosisSummary}
+        {localizeSeedText(diagnosis.diagnosisSummary, i18n.language)}
       </Text>
 
       {diagnosis.succulentGuardrailApplied ? (
         <SucculentGuardrailBanner
-          message={diagnosis.succulentGuardrailApplied}
+          message={localizeSeedText(
+            diagnosis.succulentGuardrailApplied,
+            i18n.language
+          )}
         />
       ) : null}
 
@@ -67,7 +71,7 @@ export function DiagnosisResultPanel({
           ]}>
           <UrgencyBadge urgency={act.urgency} />
           <Text style={[styles.actionRowText, { color: palette.textPrimary }]}>
-            {act.instruction}
+            {localizeSeedText(act.instruction, i18n.language)}
           </Text>
         </View>
       ))}

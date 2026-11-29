@@ -19,7 +19,11 @@ import { SucculentGuardrailBanner } from '@/components/ui/status-badges';
 import { SurfaceCard } from '@/components/ui/surface-card';
 import { BorderWidth, Radius, Spacing, Typography } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
-import { localizeCommonName } from '@/i18n/plantDisplay';
+import {
+  localizeCommonName,
+  localizeLocation,
+  localizeSeedText,
+} from '@/i18n/plantDisplay';
 import { AiQuotaExceededError, identifyPlant } from '@/services/aiPlantService';
 import { triggerLightHaptic, triggerSuccessHaptic } from '@/services/haptics';
 import { usePlantStore } from '@/store/usePlantStore';
@@ -51,25 +55,27 @@ const INITIAL_FORM: IdentifyFormState = {
   isIndoor: true,
 };
 
-function buildManualIdentification(name: string): PlantIdentificationResult {
+function buildManualIdentification(
+  name: string,
+  t: (key: string) => string
+): PlantIdentificationResult {
   return {
     commonName: name,
-    scientificName: 'Custom Species',
-    family: 'Botanical Specimen',
+    scientificName: t('scan.identify.manual.scientificName'),
+    family: t('scan.identify.manual.family'),
     plantType: 'foliage',
     confidence: 1,
-    identificationNotes:
-      'Added manually without AI identification. You can adjust watering and species details anytime.',
+    identificationNotes: t('scan.identify.manual.notes'),
     baselineCare: {
-      idealLight: 'Bright indirect light',
+      idealLight: t('scan.identify.manual.idealLight'),
       baseWateringDays: 7,
-      soilRecommendation: 'Well-draining indoor potting mix',
+      soilRecommendation: t('scan.identify.manual.soilRecommendation'),
       succulentGuardrails: {
         isSucculentOrCactus: false,
         neverMistFoliage: false,
         soakAndDryRequired: false,
         minimumDryBackDays: 4,
-        rotWarningNote: 'Check top 2 inches of soil before watering.',
+        rotWarningNote: t('scan.identify.manual.rotWarningNote'),
       },
     },
   };
@@ -104,7 +110,10 @@ export function IdentifyPlantFlow({
   const [idResult, setIdResult] = useState<PlantIdentificationResult | null>(
     null
   );
-  const [form, setForm] = useState<IdentifyFormState>(INITIAL_FORM);
+  const [form, setForm] = useState<IdentifyFormState>(() => ({
+    ...INITIAL_FORM,
+    location: localizeLocation(INITIAL_FORM.location, i18n.language),
+  }));
 
   const [prevPhotoRevision, setPrevPhotoRevision] = useState(photoRevision);
   if (photoRevision !== prevPhotoRevision) {
@@ -120,7 +129,7 @@ export function IdentifyPlantFlow({
     const manualName =
       searchQuery.trim() || t('scan.identify.customPlantFallback');
     setForm((prev) => ({ ...prev, nickname: manualName }));
-    setIdResult(buildManualIdentification(manualName));
+    setIdResult(buildManualIdentification(manualName, t));
   }
 
   const updateForm = <K extends keyof IdentifyFormState>(
@@ -275,7 +284,7 @@ export function IdentifyPlantFlow({
             </View>
 
             <Text style={[styles.resultNotes, { color: palette.textSecondary }]}>
-              {idResult.identificationNotes}
+              {localizeSeedText(idResult.identificationNotes, i18n.language)}
             </Text>
 
             {idResult.petSafety ? (
@@ -288,7 +297,10 @@ export function IdentifyPlantFlow({
                 <Text style={[styles.careSpecLabel, { color: palette.primary }]}>
                   {t('scan.identify.idealLight')}{' '}
                 </Text>
-                {idResult.baselineCare.idealLight}
+                {localizeSeedText(
+                  idResult.baselineCare.idealLight,
+                  i18n.language
+                )}
               </Text>
               <Text
                 style={[styles.careSpecLine, { color: palette.textPrimary }]}>
@@ -304,13 +316,19 @@ export function IdentifyPlantFlow({
                 <Text style={[styles.careSpecLabel, { color: palette.primary }]}>
                   {t('scan.identify.substrate')}{' '}
                 </Text>
-                {idResult.baselineCare.soilRecommendation}
+                {localizeSeedText(
+                  idResult.baselineCare.soilRecommendation,
+                  i18n.language
+                )}
               </Text>
             </SurfaceCard>
 
             {idResult.baselineCare.succulentGuardrails.isSucculentOrCactus && (
               <SucculentGuardrailBanner
-                message={idResult.baselineCare.succulentGuardrails.rotWarningNote}
+                message={localizeSeedText(
+                  idResult.baselineCare.succulentGuardrails.rotWarningNote,
+                  i18n.language
+                )}
               />
             )}
           </SurfaceCard>

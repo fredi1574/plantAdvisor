@@ -18,7 +18,11 @@ import {
 } from '@/components/ui/animated-wrappers';
 import { BorderWidth, Fonts, Radius, Spacing } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
-import { localizeCommonName, localizeLocation } from '@/i18n/plantDisplay';
+import {
+  localizeCommonName,
+  localizeLocation,
+  localizeSeedText,
+} from '@/i18n/plantDisplay';
 import {
   getCareEventTypeLabel,
   type DayCareSchedule,
@@ -44,7 +48,7 @@ export function DayAgendaCard({
   onSnoozeTask,
   onWaterAllDueToday,
 }: DayAgendaCardProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
   const waterTasksDueToday = schedule.projectedTasks.filter(
     (task) => task.taskKind === 'water'
@@ -156,7 +160,7 @@ export function DayAgendaCard({
                       { color: palette.thrivingText },
                     ]}
                     numberOfLines={1}>
-                    {entry.title}
+                    {localizeSeedText(entry.title, i18n.language)}
                   </Text>
                 </View>
               </View>

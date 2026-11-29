@@ -9,6 +9,7 @@ import {
   Spacing,
 } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeSeedText } from '@/i18n/plantDisplay';
 import type { PetSafetyInfo } from '@/types/plant';
 
 interface PetSafetyBadgeProps {
@@ -22,7 +23,7 @@ export function PetSafetyBadge({
   showDetails = false,
   compact = false,
 }: PetSafetyBadgeProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
 
   if (!petSafety) {
@@ -96,13 +97,13 @@ export function PetSafetyBadge({
           {!isSafe && petSafety.toxicPrinciples ? (
             <Text style={[styles.principleText, { color: palette.textPrimary }]}>
               {t('badges.petSafety.compound', {
-                value: petSafety.toxicPrinciples,
+                value: localizeSeedText(petSafety.toxicPrinciples, i18n.language),
               })}
             </Text>
           ) : null}
           {petSafety.safetyNotes ? (
             <Text style={[styles.notesText, { color: palette.textSecondary }]}>
-              {petSafety.safetyNotes}
+              {localizeSeedText(petSafety.safetyNotes, i18n.language)}
             </Text>
           ) : null}
         </View>

@@ -180,7 +180,7 @@ export function RoomPresetsSection({ onShowToast }: RoomPresetsSectionProps) {
                     deleteRoomPreset(preset.id);
                     onShowToast(
                       t('profile.roomPresets.removedToast', {
-                        name: preset.name,
+                        name: localizeLocation(preset.name, i18n.language),
                       })
                     );
                   }}

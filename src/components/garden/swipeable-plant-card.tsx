@@ -20,7 +20,11 @@ import {
   Spacing,
 } from "@/constants/theme";
 import { usePalette } from "@/hooks/use-theme";
-import { localizeCommonName, localizeLocation } from "@/i18n/plantDisplay";
+import {
+  localizeCommonName,
+  localizeLocation,
+  localizeSeedText,
+} from "@/i18n/plantDisplay";
 import type { UserPlant } from "@/types/plant";
 
 interface SwipeablePlantCardProps {
@@ -172,7 +176,10 @@ export function SwipeablePlantCard({
                 <Text style={styles.diagnosisSnippetPrefix}>
                   {t("garden.aiNotePrefix")}
                 </Text>
-                {plant.latestHealthAssessment.diagnosisSummary}
+                {localizeSeedText(
+                  plant.latestHealthAssessment.diagnosisSummary,
+                  i18n.language,
+                )}
               </Text>
             </View>
           )}

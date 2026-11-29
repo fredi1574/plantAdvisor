@@ -34,7 +34,7 @@ export function PlantGridCard({
   showPropagationProgress = false,
   latestRootLengthCm = null,
 }: PlantGridCardProps) {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   const palette = usePalette();
   const healthStatus = plant.latestHealthAssessment?.healthStatus ?? "thriving";
   const badge = getHealthBadgeTheme(palette)[healthStatus];
@@ -52,7 +52,7 @@ export function PlantGridCard({
         pressed && styles.cardPressed,
       ]}
       accessibilityRole="button"
-      accessibilityLabel={`${plant.nickname}, ${plant.species.commonName}. ${badge.label}.`}
+      accessibilityLabel={`${plant.nickname}, ${localizeCommonName(plant.species.commonName, i18n.language)}. ${t(`badges.health.${healthStatus}`)}.`}
     >
       <PlantStatusPhoto
         uri={plant.photoUri}

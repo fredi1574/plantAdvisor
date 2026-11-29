@@ -362,7 +362,7 @@ function EditPlantFormSheet({
             value={fertilizeDays}
             onChangeText={setFertilizeDays}
             keyboardType="number-pad"
-            placeholder="e.g. 30"
+            placeholder={t('editPlant.fertilizePlaceholder')}
           />
         </View>
         <View style={[styles.fieldGroup, styles.flex]}>
@@ -375,7 +375,7 @@ function EditPlantFormSheet({
             value={rotateDays}
             onChangeText={setRotateDays}
             keyboardType="number-pad"
-            placeholder="e.g. 14"
+            placeholder={t('editPlant.rotatePlaceholder')}
           />
         </View>
       </View>

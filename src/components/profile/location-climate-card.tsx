@@ -8,6 +8,7 @@ import { Chip } from '@/components/ui/chip';
 import { SurfaceCard } from '@/components/ui/surface-card';
 import { BorderWidth, Radius, Spacing, Typography } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeLocation } from '@/i18n/plantDisplay';
 import {
   searchWeatherLocations,
   type Hemisphere,
@@ -104,8 +105,9 @@ export function LocationClimateCard({
             <Text
               style={[styles.currentValue, { color: palette.textPrimary }]}
               numberOfLines={1}>
-              {adaptiveCarePrefs.cityName ||
-                `${adaptiveCarePrefs.latitude}, ${adaptiveCarePrefs.longitude}`}
+              {adaptiveCarePrefs.cityName
+                ? localizeLocation(adaptiveCarePrefs.cityName, i18n.language)
+                : `${adaptiveCarePrefs.latitude}, ${adaptiveCarePrefs.longitude}`}
             </Text>
           </View>
         </View>

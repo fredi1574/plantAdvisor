@@ -9,6 +9,7 @@ import { PhotoLightboxModal } from '@/components/ui/photo-lightbox-modal';
 import { SwipeableRow } from '@/components/ui/swipeable-row';
 import { BorderWidth, Radius, Spacing, type ThemePalette } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
+import { localizeSeedText } from '@/i18n/plantDisplay';
 import { triggerLightHaptic } from '@/services/haptics';
 import type { CareEventType, NotebookEntry } from '@/types/plant';
 
@@ -112,7 +113,7 @@ export function SwipeableLogItem({
                   styles.timelineEventTitle,
                   { color: palette.textPrimary },
                 ]}>
-                {entry.title}
+                {localizeSeedText(entry.title, i18n.language)}
               </Text>
               <View
                 style={[
@@ -140,7 +141,7 @@ export function SwipeableLogItem({
                 styles.timelineEventNotes,
                 { color: palette.textSecondary },
               ]}>
-              {entry.notes}
+              {localizeSeedText(entry.notes, i18n.language)}
             </Text>
 
             {Boolean(entry.photoUri) && (
