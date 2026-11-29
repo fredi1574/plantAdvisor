@@ -32,6 +32,7 @@ export function GardenViewToggle({
   viewMode,
   onChange,
 }: GardenViewToggleProps) {
+  const { t } = useTranslation();
   const palette = usePalette();
 
   return (
@@ -54,7 +55,7 @@ export function GardenViewToggle({
           ]}
           accessibilityRole="button"
           accessibilityState={{ selected: viewMode === 'list' }}
-          accessibilityLabel="List view">
+          accessibilityLabel={t('a11y.listView')}>
           <LayoutList
             size={16}
             color={
@@ -72,7 +73,7 @@ export function GardenViewToggle({
           ]}
           accessibilityRole="button"
           accessibilityState={{ selected: viewMode === 'grid' }}
-          accessibilityLabel="Two-column grid view">
+          accessibilityLabel={t('a11y.gridView')}>
           <LayoutGrid
             size={16}
             color={

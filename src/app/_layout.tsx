@@ -22,11 +22,15 @@ import {
 } from '@expo-google-fonts/plus-jakarta-sans';
 import { useFonts } from 'expo-font';
 import * as Linking from 'expo-linking';
-import { addNotificationResponseReceivedListener } from 'expo-notifications';
+import {
+  addNotificationResponseReceivedListener,
+  getLastNotificationResponseAsync,
+  type NotificationResponse,
+} from 'expo-notifications';
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AppState, Platform, StyleSheet } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
@@ -70,6 +74,8 @@ export default function RootLayout() {
     Manrope_700Bold,
   });
   const [showSplashOverlay, setShowSplashOverlay] = useState(true);
+  const handledNotificationIdRef = useRef<string | null>(null);
+  const pendingSyncCount = usePlantStore((s) => s.pendingSyncCount);
 
   const isAppReady = isInitialized && (fontsLoaded || Boolean(fontError));
   const isAuthenticated = Boolean(session && user) && !isPasswordRecovery;
@@ -99,22 +105,38 @@ export default function RootLayout() {
   }, [handleAuthDeepLink]);
 
   useEffect(() => {
-    if (Platform.OS === 'web') return;
+    if (Platform.OS === 'web' || !isAuthenticated) return;
+
+    const routeFromNotification = (response: NotificationResponse | null) => {
+      if (!response) return;
+      const notifId = response.notification.request.identifier;
+      if (notifId && handledNotificationIdRef.current === notifId) return;
+      handledNotificationIdRef.current = notifId ?? null;
+
+      const data = response.notification.request.content.data as
+        | { plantId?: string; type?: string }
+        | undefined;
+      if (data?.plantId) {
+        router.push(`/plant/${data.plantId}`);
+      } else if (data?.type === 'daily-digest') {
+        router.push('/(tabs)/calendar');
+      }
+    };
+
+    void getLastNotificationResponseAsync()
+      .then(routeFromNotification)
+      .catch(() => {
+        // Ignore if unavailable in current runtime
+      });
+
     let sub: { remove: () => void } | null = null;
     try {
-      sub = addNotificationResponseReceivedListener((response) => {
-        const data = response.notification.request.content.data as
-          | { plantId?: string; type?: string }
-          | undefined;
-        if (data?.plantId) {
-          router.push(`/plant/${data.plantId}`);
-        }
-      });
+      sub = addNotificationResponseReceivedListener(routeFromNotification);
     } catch {
       // Ignore if listener is unavailable in current runtime
     }
     return () => sub?.remove();
-  }, []);
+  }, [isAuthenticated]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (nextState) => {
@@ -122,8 +144,32 @@ export default function RootLayout() {
         void usePlantStore.getState().flushPendingSync();
       }
     });
+
+    if (Platform.OS === 'web' && typeof window !== 'undefined') {
+      const handleOnline = () => {
+        if (isAuthenticated) {
+          void usePlantStore.getState().flushPendingSync();
+        }
+      };
+      window.addEventListener('online', handleOnline);
+      return () => {
+        subscription.remove();
+        window.removeEventListener('online', handleOnline);
+      };
+    }
+
     return () => subscription.remove();
   }, [isAuthenticated]);
+
+  useEffect(() => {
+    if (!isAuthenticated || pendingSyncCount === 0) return;
+    const retryTimer = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        void usePlantStore.getState().flushPendingSync();
+      }
+    }, 30_000);
+    return () => clearInterval(retryTimer);
+  }, [isAuthenticated, pendingSyncCount]);
 
   return (
     <GestureHandlerRootView

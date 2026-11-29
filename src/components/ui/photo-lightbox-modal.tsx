@@ -1,6 +1,7 @@
 import { Image } from 'expo-image';
 import { X } from 'lucide-react-native';
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Radius, Spacing } from '@/constants/theme';
@@ -22,6 +23,7 @@ export function PhotoLightboxModal({
   caption,
   onClose,
 }: PhotoLightboxModalProps) {
+  const { t } = useTranslation();
   const palette = usePalette();
 
   if (!uri) return null;
@@ -39,7 +41,7 @@ export function PhotoLightboxModal({
           onPress={onClose}
           style={[styles.closeBtn, { backgroundColor: palette.bgSurface }]}
           accessibilityRole="button"
-          accessibilityLabel="Close photo preview">
+          accessibilityLabel={t('a11y.closePhotoPreview')}>
           <X size={20} color={palette.textPrimary} />
         </Pressable>
 

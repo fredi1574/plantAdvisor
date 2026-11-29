@@ -1079,5 +1079,42 @@
     "genericAuth": "Что-то пошло не так. Пожалуйста, попробуйте ещё раз.",
     "genericProfile": "Не удалось обновить профиль. Попробуйте ещё раз.",
     "genericDeleteAccount": "Не удалось удалить аккаунт. Попробуйте ещё раз."
+  },
+  "a11y": {
+    "listView": "Список",
+    "gridView": "Сетка в два столбца",
+    "waterAllThirsty": "Полить все растения",
+    "prevMonth": "Предыдущий месяц",
+    "nextMonth": "Следующий месяц",
+    "clearSearch": "Очистить поиск",
+    "searchCity": "Найти город",
+    "backToGarden": "Назад в Мой сад",
+    "inspectHeroPhoto": "Открыть фото «{{name}}» на весь экран",
+    "closePhotoPreview": "Закрыть просмотр фото",
+    "changeProfilePhoto": "Изменить фото профиля",
+    "editDisplayName": "Изменить имя",
+    "capturePhoto": "Сделать фото камерой",
+    "chooseFromLibrary": "Выбрать фото из галереи",
+    "skipOnboarding": "Пропустить знакомство",
+    "nextOnboardingSlide": "Следующий слайд",
+    "saveRoomPreset": "Сохранить место как пресет комнаты",
+    "decreaseWatering": "Уменьшить интервал полива",
+    "increaseWatering": "Увеличить интервал полива"
+  },
+  "journalFilters": {
+    "all": "Все",
+    "emptyFiltered": "Записей категории «{{type}}» пока нет.",
+    "showAll": "Показать все записи"
+  },
+  "manualAdd": {
+    "orAddManually": "Или добавить растение вручную (без ИИ)"
+  },
+  "gardenInsights": {
+    "eyebrow": "СТАТИСТИКА САДА",
+    "logsThisMonth": "Записей (30д)",
+    "onSchedule": "По графику",
+    "topRoom": "Главное место",
+    "noRoomYet": "—",
+    "footnote": "Рассчитывается локально на основе ваших растений и журнала ухода."
   }
 }

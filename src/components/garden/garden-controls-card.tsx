@@ -188,7 +188,7 @@ export function GardenControlsCard({
               onPress={() => onChangeSearch('')}
               hitSlop={8}
               accessibilityRole="button"
-              accessibilityLabel="Clear search">
+              accessibilityLabel={t('a11y.clearSearch')}>
               <X size={15} color={palette.textMuted} />
             </Pressable>
           )}

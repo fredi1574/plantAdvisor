@@ -64,7 +64,7 @@ export function CareMonthCalendar({
             },
           ]}
           accessibilityRole="button"
-          accessibilityLabel="Previous month">
+          accessibilityLabel={t('a11y.prevMonth')}>
           <ChevronLeft size={18} color={palette.textPrimary} />
         </SpringPressable>
 
@@ -94,7 +94,7 @@ export function CareMonthCalendar({
             },
           ]}
           accessibilityRole="button"
-          accessibilityLabel="Next month">
+          accessibilityLabel={t('a11y.nextMonth')}>
           <ChevronRight size={18} color={palette.textPrimary} />
         </SpringPressable>
       </View>

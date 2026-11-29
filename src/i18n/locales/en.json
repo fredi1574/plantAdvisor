@@ -1053,5 +1053,42 @@
     "genericAuth": "Something went wrong. Please try again.",
     "genericProfile": "Could not update your profile right now. Please try again.",
     "genericDeleteAccount": "Unable to delete your account right now. Please try again."
+  },
+  "a11y": {
+    "listView": "List view",
+    "gridView": "Two-column grid view",
+    "waterAllThirsty": "Water all thirsty plants",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "clearSearch": "Clear search",
+    "searchCity": "Search city",
+    "backToGarden": "Back to My Garden",
+    "inspectHeroPhoto": "View {{name}} photo full screen",
+    "closePhotoPreview": "Close photo preview",
+    "changeProfilePhoto": "Change profile photo",
+    "editDisplayName": "Edit display name",
+    "capturePhoto": "Capture photo with camera",
+    "chooseFromLibrary": "Choose photo from library",
+    "skipOnboarding": "Skip onboarding",
+    "nextOnboardingSlide": "Next onboarding slide",
+    "saveRoomPreset": "Save current location as room preset",
+    "decreaseWatering": "Decrease watering interval",
+    "increaseWatering": "Increase watering interval"
+  },
+  "journalFilters": {
+    "all": "All",
+    "emptyFiltered": "No {{type}} entries yet.",
+    "showAll": "Show All Logs"
+  },
+  "manualAdd": {
+    "orAddManually": "Or add plant manually (no AI scan)"
+  },
+  "gardenInsights": {
+    "eyebrow": "GARDEN INSIGHTS",
+    "logsThisMonth": "Logs (30d)",
+    "onSchedule": "On Schedule",
+    "topRoom": "Top Spot",
+    "noRoomYet": "—",
+    "footnote": "Computed locally from your plants and care timeline."
   }
 }

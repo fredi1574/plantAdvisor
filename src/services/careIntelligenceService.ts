@@ -51,7 +51,24 @@ export interface WeatherCareAdvisory {
 }
 
 export const WEATHER_CACHE_TTL_MS = 30 * 60 * 1000;
+export const WEATHER_FETCH_TIMEOUT_MS = 10_000;
 const WEATHER_STORAGE_PREFIX = 'floralog_weather_v1:';
+
+async function fetchWithTimeout(
+  url: string,
+  timeoutMs: number = WEATHER_FETCH_TIMEOUT_MS
+): Promise<Response> {
+  if (typeof AbortController === 'undefined') {
+    return fetch(url);
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
 
 interface CachedWeatherEntry {
   advisory: WeatherCareAdvisory;
@@ -370,7 +387,7 @@ export async function searchWeatherLocations(
     `?name=${encodeURIComponent(trimmed)}` +
     `&count=5&language=${lang}&format=json`;
 
-  const response = await fetch(url);
+  const response = await fetchWithTimeout(url);
   if (!response.ok) {
     throw new Error(`Open-Meteo geocoding failed (${response.status})`);
   }
@@ -417,7 +434,7 @@ export async function fetchOutdoorWeatherAdvisory(
     `&daily=temperature_2m_min,temperature_2m_max,precipitation_sum` +
     `&timezone=auto&forecast_days=4`;
 
-  const response = await fetch(url);
+  const response = await fetchWithTimeout(url);
   if (!response.ok) {
     throw new Error(`Open-Meteo request failed (${response.status})`);
   }

@@ -1,18 +1,15 @@
-import { Globe, MapPin, Search } from 'lucide-react-native';
-import { useState } from 'react';
+import { Globe, MapPin } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { BotanicalInput } from '@/components/ui/botanical-input';
 import { Chip } from '@/components/ui/chip';
+import { CitySearchInput } from '@/components/ui/city-search-input';
 import { SurfaceCard } from '@/components/ui/surface-card';
 import { BorderWidth, Radius, Spacing, Typography } from '@/constants/theme';
 import { usePalette } from '@/hooks/use-theme';
-import { localizeLocation } from '@/i18n/plantDisplay';
-import {
-  searchWeatherLocations,
-  type Hemisphere,
-  type WeatherLocationResult,
+import type {
+  Hemisphere,
+  WeatherLocationResult,
 } from '@/services/careIntelligenceService';
 import { triggerLightHaptic } from '@/services/haptics';
 import { usePlantStore } from '@/store/usePlantStore';
@@ -24,33 +21,10 @@ interface LocationClimateCardProps {
 export function LocationClimateCard({
   onShowToast,
 }: LocationClimateCardProps) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const palette = usePalette();
   const adaptiveCarePrefs = usePlantStore((s) => s.adaptiveCarePrefs);
   const setAdaptiveCarePrefs = usePlantStore((s) => s.setAdaptiveCarePrefs);
-
-  const [cityQuery, setCityQuery] = useState('');
-  const [cityResults, setCityResults] = useState<WeatherLocationResult[]>([]);
-  const [isSearching, setIsSearching] = useState(false);
-  const [searchTouched, setSearchTouched] = useState(false);
-
-  const handleSearch = async () => {
-    const trimmed = cityQuery.trim();
-    if (trimmed.length < 2) {
-      setCityResults([]);
-      return;
-    }
-    setIsSearching(true);
-    setSearchTouched(true);
-    try {
-      const results = await searchWeatherLocations(trimmed, i18n.language);
-      setCityResults(results);
-    } catch {
-      setCityResults([]);
-    } finally {
-      setIsSearching(false);
-    }
-  };
 
   const handleSelectCity = (loc: WeatherLocationResult) => {
     triggerLightHaptic();
@@ -61,9 +35,6 @@ export function LocationClimateCard({
       longitude: loc.longitude.toFixed(2),
       hemisphere,
     });
-    setCityQuery('');
-    setCityResults([]);
-    setSearchTouched(false);
     onShowToast(
       t('profile.locationClimate.updatedToast', { city: loc.displayLabel })
     );
@@ -105,66 +76,18 @@ export function LocationClimateCard({
             <Text
               style={[styles.currentValue, { color: palette.textPrimary }]}
               numberOfLines={1}>
-              {adaptiveCarePrefs.cityName
-                ? localizeLocation(adaptiveCarePrefs.cityName, i18n.language)
-                : `${adaptiveCarePrefs.latitude}, ${adaptiveCarePrefs.longitude}`}
+              {adaptiveCarePrefs.cityName ||
+                `${adaptiveCarePrefs.latitude}, ${adaptiveCarePrefs.longitude}`}
             </Text>
           </View>
         </View>
 
-        <View style={styles.searchRow}>
-          <BotanicalInput
-            surface="subtle"
-            value={cityQuery}
-            onChangeText={(val) => {
-              setCityQuery(val);
-              if (!val.trim()) {
-                setCityResults([]);
-                setSearchTouched(false);
-              }
-            }}
-            onSubmitEditing={() => void handleSearch()}
-            returnKeyType="search"
-            placeholder={t('profile.locationClimate.searchPlaceholder')}
-            style={styles.searchInput}
-          />
-          <Pressable
-            onPress={() => void handleSearch()}
-            accessibilityRole="button"
-            accessibilityLabel={t('profile.locationClimate.searchPlaceholder')}
-            style={({ pressed }) => [
-              styles.searchBtn,
-              {
-                backgroundColor: palette.primarySoft,
-                borderColor: palette.primaryBorder,
-              },
-              pressed && { opacity: 0.78 },
-            ]}>
-            <Search size={16} color={palette.primary} />
-          </Pressable>
-        </View>
-
-        {isSearching ? (
-          <Text style={[styles.helperText, { color: palette.textMuted }]}>
-            {t('profile.locationClimate.searching')}
-          </Text>
-        ) : cityResults.length > 0 ? (
-          <View style={styles.cityChipsRow}>
-            {cityResults.map((loc) => (
-              <Chip
-                key={loc.id}
-                label={loc.displayLabel}
-                variant="subtle"
-                size="sm"
-                onPress={() => handleSelectCity(loc)}
-              />
-            ))}
-          </View>
-        ) : searchTouched ? (
-          <Text style={[styles.helperText, { color: palette.textMuted }]}>
-            {t('profile.locationClimate.noCitiesFound')}
-          </Text>
-        ) : null}
+        <CitySearchInput
+          placeholder={t('profile.locationClimate.searchPlaceholder')}
+          searchingLabel={t('profile.locationClimate.searching')}
+          emptyLabel={t('profile.locationClimate.noCitiesFound')}
+          onSelectCity={handleSelectCity}
+        />
 
         <View
           style={[
@@ -241,31 +164,6 @@ const styles = StyleSheet.create({
   currentValue: {
     fontSize: 14,
     fontWeight: '700',
-  },
-  searchRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.xs,
-  },
-  searchInput: {
-    flex: 1,
-  },
-  searchBtn: {
-    width: 40,
-    height: 40,
-    borderRadius: Radius.md,
-    borderWidth: BorderWidth.hairline,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  helperText: {
-    fontSize: 12,
-    lineHeight: 17,
-  },
-  cityChipsRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
   },
   hemisphereRow: {
     flexDirection: 'row',
