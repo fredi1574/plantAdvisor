@@ -20,6 +20,7 @@ import {
 } from '@/components/modals/legal-info-modal';
 import { AppearanceCard } from '@/components/profile/appearance-card';
 import { ConservatorySection } from '@/components/profile/conservatory-section';
+import { GardenInsightsCard } from '@/components/profile/garden-insights-card';
 import { GuestCloudCard } from '@/components/profile/guest-cloud-card';
 import { LocationClimateCard } from '@/components/profile/location-climate-card';
 import { NotificationsCard } from '@/components/profile/notifications-card';
@@ -116,6 +117,7 @@ export default function ProfileScreen() {
           )}
 
           <ConservatorySection />
+          <GardenInsightsCard />
 
           <AppearanceCard onShowToast={showToast} />
           <NotificationsCard onShowToast={showToast} />

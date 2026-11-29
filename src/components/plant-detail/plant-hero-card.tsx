@@ -9,7 +9,7 @@ import {
   Stethoscope,
   Sun,
 } from 'lucide-react-native';
-import React, { useContext, useMemo } from 'react';
+import React, { useContext, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -18,6 +18,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { PetSafetyBadge } from '@/components/garden/pet-safety-badge';
 import { SpringPressable } from '@/components/ui/animated-wrappers';
 import { WateringProgressPill } from '@/components/ui/hydration-bar';
+import { PhotoLightboxModal } from '@/components/ui/photo-lightbox-modal';
 import { HealthStatusBadge } from '@/components/ui/status-badges';
 import {
   BorderWidth,
@@ -105,6 +106,7 @@ export function PlantHeroCard({
   const palette = usePalette();
   const insets = useContext(SafeAreaInsetsContext);
   const topInset = insets?.top ?? 0;
+  const [heroPreviewOpen, setHeroPreviewOpen] = useState(false);
   const healthStatus = plant.latestHealthAssessment?.healthStatus ?? 'thriving';
 
   const milestones = useMemo(
@@ -156,14 +158,26 @@ export function PlantHeroCard({
             backgroundColor: palette.bgSubtle,
           },
         ]}>
-        <Image
-          source={{ uri: plant.photoUri }}
-          style={styles.bannerPhoto}
-          contentFit="cover"
-          transition={180}
-          cachePolicy="memory-disk"
-          accessibilityLabel={`${plant.nickname} photo`}
-        />
+        <Pressable
+          onPress={() => {
+            if (!plant.photoUri) return;
+            triggerLightHaptic();
+            setHeroPreviewOpen(true);
+          }}
+          accessibilityRole="button"
+          accessibilityLabel={t('a11y.inspectHeroPhoto', {
+            name: plant.nickname,
+          })}
+          style={StyleSheet.absoluteFill}>
+          <Image
+            source={{ uri: plant.photoUri }}
+            style={styles.bannerPhoto}
+            contentFit="cover"
+            transition={180}
+            cachePolicy="memory-disk"
+            accessibilityLabel={`${plant.nickname} photo`}
+          />
+        </Pressable>
 
         <Svg
           pointerEvents="none"
@@ -192,7 +206,7 @@ export function PlantHeroCard({
               onBack();
             }}
             accessibilityRole="button"
-            accessibilityLabel="Back to My Garden"
+            accessibilityLabel={t('a11y.backToGarden')}
             style={({ pressed }) => [
               styles.floatingNavPill,
               pressed && { opacity: 0.78 },
@@ -305,6 +319,13 @@ export function PlantHeroCard({
           />
         </View>
       </View>
+
+      <PhotoLightboxModal
+        visible={heroPreviewOpen}
+        uri={plant.photoUri}
+        caption={`${plant.nickname} · ${localizeCommonName(plant.species.commonName, i18n.language)}`}
+        onClose={() => setHeroPreviewOpen(false)}
+      />
     </View>
   );
 }

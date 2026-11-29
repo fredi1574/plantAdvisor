@@ -1,8 +1,14 @@
 import { router } from 'expo-router';
-import { CheckCircle2, Sparkles } from 'lucide-react-native';
+import { CheckCircle2, PlusCircle, Sparkles } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, StyleSheet, Text, View } from 'react-native';
+import {
+  ActivityIndicator,
+  Pressable,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import {
   PlantEnvironmentFields,
@@ -239,6 +245,37 @@ export function IdentifyPlantFlow({
               : t('scan.identify.runButton')}
           </Text>
         </SpringPressable>
+
+        {!isLoading && !idResult && (
+          <Pressable
+            onPress={() => {
+              triggerLightHaptic();
+              onError(null);
+              const manualName =
+                searchQuery.trim() || t('scan.identify.customPlantFallback');
+              setForm((prev) => ({ ...prev, nickname: manualName }));
+              setIdResult(buildManualIdentification(manualName, t));
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={t('manualAdd.orAddManually')}
+            style={({ pressed }) => [
+              styles.manualShortcutBtn,
+              {
+                borderColor: palette.borderSubtle,
+                backgroundColor: palette.bgSurface,
+              },
+              pressed && { opacity: 0.78 },
+            ]}>
+            <PlusCircle size={15} color={palette.primary} />
+            <Text
+              style={[
+                styles.manualShortcutText,
+                { color: palette.textPrimary },
+              ]}>
+              {t('manualAdd.orAddManually')}
+            </Text>
+          </Pressable>
+        )}
       </View>
 
       {isLoading && <AiScanShimmerCard mode="identify" />}
@@ -521,5 +558,19 @@ const styles = StyleSheet.create({
   fieldLabel: {
     fontSize: 13,
     fontWeight: '700',
+  },
+  manualShortcutBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.xs + 2,
+    borderWidth: BorderWidth.hairline,
+    borderRadius: Radius.md,
+    paddingVertical: 11,
+    paddingHorizontal: Spacing.md,
+  },
+  manualShortcutText: {
+    fontSize: 13,
+    fontWeight: '600',
   },
 });
