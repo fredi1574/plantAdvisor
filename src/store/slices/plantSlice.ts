@@ -29,26 +29,29 @@ export const createPlantSlice: PlantSliceCreator<PlantSlice> = (set, get) => ({
           ? 'needs_attention'
           : 'thriving',
       detectedSymptoms: [identification.identificationNotes],
-      diagnosisSummary: `Added via FloraLog AI Identification (${Math.round(
-        identification.confidence * 100
-      )}% match). Baseline watering schedule set to every ${
-        identification.baselineCare.baseWateringDays
-      } days.`,
+      diagnosisSummary: i18n.t('careLogDefaults.initDiagnosisSummary', {
+        percent: Math.round(identification.confidence * 100),
+        days: identification.baselineCare.baseWateringDays,
+      }),
       followUpQuestions: [],
       recommendedActions: [
         {
           id: createEntityId('act-init'),
-          instruction: `Place in ${identification.baselineCare.idealLight.toLowerCase()}.`,
+          instruction: i18n.t('careLogDefaults.initPlaceIn', {
+            light: identification.baselineCare.idealLight.toLowerCase(),
+          }),
           urgency: 'soon',
-          rationale: 'Matches species baseline photoperiod requirements.',
+          rationale: i18n.t('careLogDefaults.initPhotoperiodRationale'),
           completed: false,
         },
         {
           id: createEntityId('act-init'),
           instruction: identification.baselineCare.succulentGuardrails
             .isSucculentOrCactus
-            ? 'Follow strict Soak-and-Dry cycles; never mist leaves.'
-            : `Use recommended substrate: ${identification.baselineCare.soilRecommendation}`,
+            ? i18n.t('careLogDefaults.initSucculentInstruction')
+            : i18n.t('careLogDefaults.initSubstrateInstruction', {
+                soil: identification.baselineCare.soilRecommendation,
+              }),
           urgency: 'routine',
           completed: false,
         },
@@ -66,7 +69,7 @@ export const createPlantSlice: PlantSliceCreator<PlantSlice> = (set, get) => ({
       nickname: payload.nickname.trim() || identification.commonName,
       photoUri: payload.photoUri || DEFAULT_FALLBACK_PHOTO,
       acquiredAt: nowIso,
-      location: payload.location.trim() || 'Sunny Windowsill',
+      location: payload.location.trim() || i18n.t('careLogDefaults.defaultLocation'),
       isIndoor: payload.isIndoor,
       lightExposure: payload.lightExposure,
       hasDrainageHole: payload.hasDrainageHole,
@@ -90,8 +93,14 @@ export const createPlantSlice: PlantSliceCreator<PlantSlice> = (set, get) => ({
       plantId: newPlantId,
       eventType: 'ai_scan',
       timestamp: nowIso,
-      title: `Identified as ${identification.commonName} (${identification.scientificName})`,
-      notes: `${identification.identificationNotes} Recommended soil: ${identification.baselineCare.soilRecommendation}`,
+      title: i18n.t('careLogDefaults.identifiedTitle', {
+        common: identification.commonName,
+        scientific: identification.scientificName,
+      }),
+      notes: i18n.t('careLogDefaults.identifiedNotes', {
+        notes: identification.identificationNotes,
+        soil: identification.baselineCare.soilRecommendation,
+      }),
       photoUri: payload.photoUri,
     };
 

@@ -1,5 +1,7 @@
 import { Alert, Platform } from 'react-native';
 
+import i18n from '@/i18n';
+
 interface ConfirmActionOptions {
   title: string;
   message: string;
@@ -14,7 +16,7 @@ interface ConfirmActionOptions {
 export function confirmAction({
   title,
   message,
-  confirmLabel = 'Confirm',
+  confirmLabel,
   destructive = false,
   onConfirm,
 }: ConfirmActionOptions): void {
@@ -26,9 +28,9 @@ export function confirmAction({
   }
 
   Alert.alert(title, message, [
-    { text: 'Cancel', style: 'cancel' },
+    { text: i18n.t('common.cancel'), style: 'cancel' },
     {
-      text: confirmLabel,
+      text: confirmLabel ?? i18n.t('common.confirm'),
       style: destructive ? 'destructive' : 'default',
       onPress: onConfirm,
     },

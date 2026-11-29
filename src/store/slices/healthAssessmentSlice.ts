@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import {
   reschedulePlantAndDigest,
   type HealthAssessmentSlice,
@@ -39,13 +40,9 @@ export const createHealthAssessmentSlice: PlantSliceCreator<
       plantId,
       eventType: 'ai_scan',
       timestamp: nowIso,
-      title: `AI Health Scan — ${
-        diagnosis.healthStatus === 'thriving'
-          ? 'Thriving'
-          : diagnosis.healthStatus === 'needs_attention'
-            ? 'Needs Attention'
-            : 'Critical'
-      }`,
+      title: i18n.t('careLogDefaults.aiScanTitle', {
+        status: i18n.t(`badges.health.${diagnosis.healthStatus}`),
+      }),
       notes: diagnosis.diagnosisSummary,
       photoUri: imageUri,
     };

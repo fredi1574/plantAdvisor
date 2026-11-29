@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { SUCCULENT_FAMILIES } from '@/services/ai/schemas';
 import type {
   PlantDiagnosisResult,
@@ -42,7 +43,7 @@ export function enforceSucculentIdentificationGuardrails(
         minimumDryBackDays,
         rotWarningNote:
           guardrails?.rotWarningNote?.trim() ||
-          'Never mist leaves. Drench deeply only after 100% of gritty substrate has dried out.',
+          i18n.t('aiGuardrails.defaultRotWarning'),
       },
     },
   };
@@ -73,26 +74,24 @@ export function enforceSucculentDiagnosisGuardrails(
     ) {
       return {
         ...action,
-        instruction:
-          'Do NOT mist foliage. Allow the gritty soil mix to dry 100% to the bottom of the pot before the next deep soak.',
-        rationale:
-          'Succulent guardrail: Crassulaceae/Cactaceae leaves rot when misted or kept damp.',
+        instruction: i18n.t('aiGuardrails.noMistInstruction'),
+        rationale: i18n.t('aiGuardrails.noMistRationale'),
       };
     }
     return action;
   });
 
   if (!plantProfile.hasDrainageHole) {
-    const hasDrainageWarning = sanitizedActions.some((a) =>
-      a.instruction.toLowerCase().includes('drainage')
+    const hasDrainageWarning = sanitizedActions.some(
+      (a) =>
+        a.instruction.toLowerCase().includes('drainage') ||
+        a.instruction.toLowerCase().includes('дренаж')
     );
     if (!hasDrainageWarning) {
       sanitizedActions.unshift({
-        instruction:
-          'Repot into an unglazed terracotta pot with an unobstructed bottom drainage hole and 50% pumice/perlite grit.',
+        instruction: i18n.t('aiGuardrails.drainageInstruction'),
         urgency: 'immediate',
-        rationale:
-          'Succulents in non-draining vessels rapidly develop anaerobic root rot.',
+        rationale: i18n.t('aiGuardrails.drainageRationale'),
       });
     }
   }
@@ -105,6 +104,6 @@ export function enforceSucculentDiagnosisGuardrails(
     recommendedActions: sanitizedActions,
     succulentGuardrailApplied:
       result.succulentGuardrailApplied ??
-      `Crassulaceae/Cactaceae Guardrail Active: Misting & frequent shallow watering suppressed; Soak-and-Dry minimum interval enforced (${enforcedInterval} days).`,
+      i18n.t('aiGuardrails.appliedBanner', { days: enforcedInterval }),
   };
 }

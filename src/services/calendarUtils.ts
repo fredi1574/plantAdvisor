@@ -297,12 +297,12 @@ export function getProjectedCareEvents(
           isOverdue: isTaskOverdue,
           isDueToday: offset === 0,
           actionLabel: isTaskOverdue
-            ? 'Overdue · Fertilize'
+            ? i18n.t('schedule.fertilizePill.overdue')
             : offset === 0
-              ? 'Due Today for Fertilize'
+              ? i18n.t('schedule.fertilizePill.dueToday')
               : offset === 1
-                ? 'Fertilize Tomorrow'
-                : `Fertilize in ${offset} days`,
+                ? i18n.t('schedule.fertilizePill.tomorrow')
+                : i18n.t('schedule.fertilizePill.dueIn', { count: offset }),
           cycleIndex: fertCycle,
           taskKind: 'fertilize',
         });
@@ -336,10 +336,10 @@ export function getProjectedCareEvents(
           isDueToday: offset === 0,
           actionLabel:
             offset === 0
-              ? 'Rotate Pot Today'
+              ? i18n.t('schedule.rotatePill.dueToday')
               : offset === 1
-                ? 'Rotate Pot Tomorrow'
-                : `Rotate Pot in ${offset} days`,
+                ? i18n.t('schedule.rotatePill.tomorrow')
+                : i18n.t('schedule.rotatePill.dueIn', { count: offset }),
           cycleIndex: rotCycle,
           taskKind: 'rotate',
         });

@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import { isSupabaseConfigured, supabase } from '@/services/supabase';
 import type { AiQuotaStatus } from '@/types/plant';
 
@@ -98,7 +99,7 @@ export function consumeMockQuotaOrThrow(): AiQuotaStatus {
   if (mockQuotaState.remaining <= 0) {
     publishQuota(mockQuotaState);
     throw new AiQuotaExceededError(
-      `Daily limit of ${mockQuotaState.limit} free AI scans reached.`,
+      i18n.t('aiErrors.quotaLimitReached', { limit: mockQuotaState.limit }),
       mockQuotaState
     );
   }
@@ -147,25 +148,16 @@ function mapEdgeStatusMessage(
   fallbackMessage: string
 ): Error {
   if (status === 401) {
-    return new AiAuthRequiredError(
-      'Please sign in to your FloraLog account to use live AI plant scans.'
-    );
+    return new AiAuthRequiredError(i18n.t('aiErrors.authRequired'));
   }
   if (status === 413) {
-    return new Error(
-      'Photo is too large to analyze. Try taking a closer or lower-resolution photo.'
-    );
+    return new Error(i18n.t('aiErrors.photoTooLarge'));
   }
   if (status === 429) {
-    return new Error(
-      serverMessage ||
-        'Too many AI scan requests. Please wait a minute and try again.'
-    );
+    return new Error(serverMessage || i18n.t('aiErrors.tooManyRequests'));
   }
   if (status && status >= 502 && status <= 504) {
-    return new Error(
-      'The AI plant advisor is temporarily unavailable. Please try again in a moment.'
-    );
+    return new Error(i18n.t('aiErrors.temporarilyUnavailable'));
   }
   return new Error(serverMessage || fallbackMessage);
 }
@@ -199,7 +191,7 @@ export async function handleEdgeFunctionError(
     if (payload?.code === 'QUOTA_EXCEEDED' && payload.quota) {
       publishQuota(payload.quota);
       throw new AiQuotaExceededError(
-        payload.error || 'Daily AI scan limit reached.',
+        payload.error || i18n.t('aiErrors.quotaReached'),
         payload.quota
       );
     }
@@ -213,9 +205,7 @@ export async function handleEdgeFunctionError(
       rawMessage
     )
   ) {
-    throw new Error(
-      'Unable to reach FloraLog AI. Check your internet connection and try again.'
-    );
+    throw new Error(i18n.t('aiErrors.unreachable'));
   }
 
   throw mapEdgeStatusMessage(status, rawMessage || undefined, fallbackMessage);

@@ -1,5 +1,6 @@
 import * as ImagePicker from 'expo-image-picker';
 
+import i18n from '@/i18n';
 import {
   prepareImageForAI,
   type PreparedPlantImage,
@@ -49,8 +50,8 @@ export async function pickPlantImage(
         reason: 'permission_denied',
         message:
           source === 'camera'
-            ? 'Camera permission is required to snap a photo.'
-            : 'Photo library permission is required to pick a photo.',
+            ? i18n.t('imagePicker.cameraPermission')
+            : i18n.t('imagePicker.libraryPermission'),
       };
     }
 
@@ -84,7 +85,7 @@ export async function pickPlantImage(
     return {
       ok: false,
       reason: 'error',
-      message: 'Unable to select photo right now.',
+      message: i18n.t('imagePicker.selectError'),
     };
   }
 }

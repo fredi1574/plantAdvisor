@@ -255,7 +255,9 @@
     "locationPlaceholder": "e.g., South Sill",
     "waterEvery": "Water Every (Days)",
     "fertilizeEvery": "Fertilize Every (days)",
+    "fertilizePlaceholder": "e.g. 30",
     "rotateEvery": "Rotate Every (days)",
+    "rotatePlaceholder": "e.g. 14",
     "botanicalCategory": "Botanical Category",
     "lightExposure": "Light Exposure",
     "potMaterial": "Pot / Vessel Material",
@@ -383,6 +385,19 @@
       "dueIn_one": "Due in {{count}} day",
       "dueIn_other": "Due in {{count}} days"
     },
+    "fertilizePill": {
+      "overdue": "Overdue · Fertilize",
+      "dueToday": "Due Today for Fertilize",
+      "tomorrow": "Fertilize Tomorrow",
+      "dueIn_one": "Fertilize in {{count}} day",
+      "dueIn_other": "Fertilize in {{count}} days"
+    },
+    "rotatePill": {
+      "dueToday": "Rotate Pot Today",
+      "tomorrow": "Rotate Pot Tomorrow",
+      "dueIn_one": "Rotate Pot in {{count}} day",
+      "dueIn_other": "Rotate Pot in {{count}} days"
+    },
     "eventTypes": {
       "water": "Watered",
       "fertilize": "Fertilized",
@@ -426,7 +441,15 @@
       "indoorLabel": "Indoor Specimen",
       "indoorDesc": "Toggle off if grown outdoors on a patio or garden bed",
       "drainageDesc": "Critical for preventing anaerobic root rot in succulents",
-      "saveButton": "Add to My Garden & Open Notebook"
+      "saveButton": "Add to My Garden & Open Notebook",
+      "manual": {
+        "scientificName": "Custom Species",
+        "family": "Botanical Specimen",
+        "notes": "Added manually without AI identification. You can adjust watering and species details anytime.",
+        "idealLight": "Bright indirect light",
+        "soilRecommendation": "Well-draining indoor potting mix",
+        "rotWarningNote": "Check top 2 inches of soil before watering."
+      }
     },
     "diagnose": {
       "step1": "STEP 1 · CHOOSE SPECIMEN",
@@ -972,7 +995,48 @@
     "fertilizeTitle": "Diluted Nutrient Feed",
     "fertilizeNotes": "Applied balanced liquid fertilizer per care schedule.",
     "rotateTitle": "Rotated Pot 90°",
-    "rotateNotes": "Rotated container for balanced light exposure."
+    "rotateNotes": "Rotated container for balanced light exposure.",
+    "aiScanTitle": "AI Health Scan — {{status}}",
+    "identifiedTitle": "Identified as {{common}} ({{scientific}})",
+    "identifiedNotes": "{{notes}} Recommended soil: {{soil}}",
+    "initDiagnosisSummary": "Added via FloraLog AI Identification ({{percent}}% match). Baseline watering schedule set to every {{days}} days.",
+    "initPlaceIn": "Place in {{light}}.",
+    "initPhotoperiodRationale": "Matches species baseline photoperiod requirements.",
+    "initSucculentInstruction": "Follow strict Soak-and-Dry cycles; never mist leaves.",
+    "initSubstrateInstruction": "Use recommended substrate: {{soil}}",
+    "defaultLocation": "Sunny Windowsill",
+    "customSpot": "Custom Spot"
+  },
+  "imagePicker": {
+    "cameraPermission": "Camera permission is required to snap a photo.",
+    "libraryPermission": "Photo library permission is required to pick a photo.",
+    "selectError": "Unable to select photo right now."
+  },
+  "aiErrors": {
+    "notConfigured": "Supabase is not configured. Enable EXPO_PUBLIC_USE_MOCK_AI=true for offline scans.",
+    "authRequired": "Please sign in to your FloraLog account to use live AI plant scans.",
+    "identifyFailed": "Unable to identify plant right now. Please try again.",
+    "identifyEmpty": "Empty identification response from plant-ai Edge Function.",
+    "diagnoseFailed": "Unable to complete health diagnosis right now. Please try again.",
+    "diagnoseEmpty": "Empty diagnosis response from plant-ai Edge Function.",
+    "quotaLimitReached": "Daily limit of {{limit}} free AI scans reached.",
+    "quotaReached": "Daily AI scan limit reached.",
+    "photoTooLarge": "Photo is too large to analyze. Try taking a closer or lower-resolution photo.",
+    "tooManyRequests": "Too many AI scan requests. Please wait a minute and try again.",
+    "temporarilyUnavailable": "The AI plant advisor is temporarily unavailable. Please try again in a moment.",
+    "unreachable": "Unable to reach FloraLog AI. Check your internet connection and try again."
+  },
+  "aiGuardrails": {
+    "defaultRotWarning": "Never mist leaves. Drench deeply only after 100% of gritty substrate has dried out.",
+    "noMistInstruction": "Do NOT mist foliage. Allow the gritty soil mix to dry 100% to the bottom of the pot before the next deep soak.",
+    "noMistRationale": "Succulent guardrail: Crassulaceae/Cactaceae leaves rot when misted or kept damp.",
+    "drainageInstruction": "Repot into an unglazed terracotta pot with an unobstructed bottom drainage hole and 50% pumice/perlite grit.",
+    "drainageRationale": "Succulents in non-draining vessels rapidly develop anaerobic root rot.",
+    "appliedBanner": "Crassulaceae/Cactaceae Guardrail Active: Misting & frequent shallow watering suppressed; Soak-and-Dry minimum interval enforced ({{days}} days)."
+  },
+  "authA11y": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "errors": {
     "networkOffline": "You appear to be offline. Please check your internet connection and try again.",

@@ -50,9 +50,7 @@ function normalizeDiagnosticPhotos(
 
 async function assertLiveAiSession() {
   if (!isSupabaseConfigured || !supabase) {
-    throw new Error(
-      'Supabase is not configured. Enable EXPO_PUBLIC_USE_MOCK_AI=true for offline scans.'
-    );
+    throw new Error(i18n.t('aiErrors.notConfigured'));
   }
 
   const {
@@ -61,9 +59,7 @@ async function assertLiveAiSession() {
   } = await supabase.auth.getSession();
 
   if (error || !session?.access_token) {
-    throw new AiAuthRequiredError(
-      'Please sign in to your FloraLog account to use live AI plant scans.'
-    );
+    throw new AiAuthRequiredError(i18n.t('aiErrors.authRequired'));
   }
 
   return supabase;
@@ -115,19 +111,13 @@ export async function identifyPlant(
   });
 
   if (error) {
-    await handleEdgeFunctionError(
-      error,
-      'Unable to identify plant right now. Please try again.'
-    );
+    await handleEdgeFunctionError(error, i18n.t('aiErrors.identifyFailed'));
   }
   if (data?.quota) {
     publishQuota(data.quota);
   }
   if (data?.error || !data?.result) {
-    throw new Error(
-      data?.error ||
-        'Empty identification response from plant-ai Edge Function.'
-    );
+    throw new Error(data?.error || i18n.t('aiErrors.identifyEmpty'));
   }
 
   return enforceSucculentIdentificationGuardrails(data.result);
@@ -198,18 +188,13 @@ export async function diagnosePlantHealth(
   });
 
   if (error) {
-    await handleEdgeFunctionError(
-      error,
-      'Unable to complete health diagnosis right now. Please try again.'
-    );
+    await handleEdgeFunctionError(error, i18n.t('aiErrors.diagnoseFailed'));
   }
   if (data?.quota) {
     publishQuota(data.quota);
   }
   if (data?.error || !data?.result) {
-    throw new Error(
-      data?.error || 'Empty diagnosis response from plant-ai Edge Function.'
-    );
+    throw new Error(data?.error || i18n.t('aiErrors.diagnoseEmpty'));
   }
 
   return enforceSucculentDiagnosisGuardrails(data.result, plantProfile);

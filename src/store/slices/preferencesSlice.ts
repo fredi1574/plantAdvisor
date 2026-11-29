@@ -1,3 +1,4 @@
+import i18n from '@/i18n';
 import {
   DEFAULT_NOTIFICATION_PREFERENCES,
   syncAllPlantNotifications,
@@ -59,7 +60,7 @@ export const createPreferencesSlice: PlantSliceCreator<PreferencesSlice> = (
 
     const created: RoomPreset = {
       id: createEntityId('room'),
-      name: trimmedName || 'Custom Spot',
+      name: trimmedName || i18n.t('careLogDefaults.customSpot'),
       lightExposure: preset.lightExposure,
       isIndoor: preset.isIndoor,
     };
